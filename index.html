@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учет телефонных переговоров - Главная</title>
+    <style>
+        /* Эффект увеличения логотипа при наведении */
+        .logo-hover {
+            transition: transform 0.3s ease;
+        }
+        .logo-hover:hover {
+            transform: scale(1.8);
+        }
+
+        /* Стили для слайдера */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin: 30px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .slider-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Навигационные кнопки слайдера */
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.8);
+            border: none;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-size: 24px;
+            color: #184a6b;
+            z-index: 10;
+            transition: background-color 0.3s ease;
+        }
+
+        .slider-nav:hover {
+            background-color: rgba(255, 255, 255, 1);
+        }
+
+        .slider-nav.prev {
+            left: 10px;
+        }
+
+        .slider-nav.next {
+            right: 10px;
+        }
+
+        /* Индикаторы слайдов */
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #b8d4e6;">
+    <!-- Header -->
+    <div style="background: linear-gradient(to bottom, #6ba5c8 0%, #a8cde0 100%); padding: 30px 40px; border-bottom: 3px solid #5a94b7;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="vertical-align: middle;">
+                    <!-- Логотип с эффектом увеличения при наведении -->
+                    <img src="logo/Logo.png" alt="Логотип" class="logo-hover" style="width: 60px; height: 60px; vertical-align: middle; margin-right: 20px;">
+                    <span style="display: inline-block; vertical-align: middle;">
+                        <h1 style="margin: 0; font-size: 32px; color: #0d3854; font-weight: bold;">Система учета телефонных переговоров</h1>
+                        <p style="margin: 5px 0 0 0; font-size: 14px; color: #0d3854;">Вариант 11. ВИИМ21 Жужнев Н. А.</p>
+                    </span>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Top Navigation -->
+    <div style="background-color: #c8dae6; padding: 12px 40px; border-bottom: 1px solid #9bb8cc;">
+        <a href="index.html" style="color: #0d3854; text-decoration: none; margin-right: 20px; font-weight: bold;">Главная</a>
+        <span style="color: #0d3854; margin-right: 20px;">|</span>
+        <a href="news.html" style="color: #0d3854; text-decoration: none; margin-right: 20px;">Журнал звонков</a>
+        <span style="color: #0d3854; margin-right: 20px;">|</span>
+        <a href="contacts.html" style="color: #0d3854; text-decoration: none;">Контакты</a>
+    </div>
+
+    <!-- Main Container -->
+    <table style="width: 100%; max-width: 1200px; margin: 20px auto; border-collapse: collapse;">
+        <tr>
+            <!-- Sidebar -->
+            <td style="width: 200px; background-color: #e6eff5; padding: 20px; vertical-align: top; border-right: 1px solid #b8d4e6;">
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 10px;">
+                        <a href="index.html" style="color: #0d3854; text-decoration: none; font-weight: bold; display: block; padding: 8px; background-color: #ffffff; border-left: 3px solid #29a383;">• Главная</a>
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <a href="news.html" style="color: #0d3854; text-decoration: none; display: block; padding: 8px;">• Журнал звонков</a>
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <a href="contacts.html" style="color: #0d3854; text-decoration: none; display: block; padding: 8px;">• Контакты</a>
+                    </li>
+                </ul>
+            </td>
+
+            <!-- Main Content -->
+            <td style="background-color: #ffffff; padding: 30px; vertical-align: top;">
+                <h2 style="color: #184a6b; margin-top: 0; font-size: 28px;">Добро пожаловать в систему учета</h2>
+                <p style="color: #555555; font-size: 14px; line-height: 1.6; margin-bottom: 10px;">
+                    <em style="color: #888888;">Система учета телефонных переговоров | Обновлено: 25 октября 2025 |</em>
+                </p>
+
+                <!-- ========== СЛАЙДЕР - НАЧАЛО ========== -->
+                <div class="slider-container">
+                    <div class="slider-wrapper">
+                        <!-- Слайд 1 - ВСТАВЬТЕ ПУТЬ К ПЕРВОЙ КАРТИНКЕ -->
+                        <div class="slide active">
+                            <img src="logo/1.jpg" alt="Слайд 1">
+                        </div>
+                        
+                        <!-- Слайд 2 - ВСТАВЬТЕ ПУТЬ КО ВТОРОЙ КАРТИНКЕ -->
+                        <div class="slide">
+                            <img src="logo/2.jpg" alt="Слайд 2">
+                        </div>
+                        
+                        <!-- Слайд 3 - ВСТАВЬТЕ ПУТЬ К ТРЕТЬЕЙ КАРТИНКЕ -->
+                        <div class="slide">
+                            <img src="logo/3.jpg" alt="Слайд 3">
+                        </div>
+                        
+                        <!-- Слайд 4 - ВСТАВЬТЕ ПУТЬ К ЧЕТВЕРТОЙ КАРТИНКЕ -->
+                        <div class="slide">
+                            <img src="logo/4.jpg" alt="Слайд 4">
+                        </div>
+                    </div>
+
+                    <!-- Кнопки навигации -->
+                    <button class="slider-nav prev" onclick="changeSlide(-1)">‹</button>
+                    <button class="slider-nav next" onclick="changeSlide(1)">›</button>
+
+                    <!-- Индикаторы точек -->
+                    <div class="slider-dots">
+                        <span class="dot active" onclick="currentSlide(0)"></span>
+                        <span class="dot" onclick="currentSlide(1)"></span>
+                        <span class="dot" onclick="currentSlide(2)"></span>
+                        <span class="dot" onclick="currentSlide(3)"></span>
+                    </div>
+                </div>
+                <!-- ========== СЛАЙДЕР - КОНЕЦ ========== -->
+
+                <div style="margin: 20px 0;">
+                    <p style="color: #333333; line-height: 1.8; margin-bottom: 15px;">
+                        Система учета телефонных переговоров предназначена для регистрации, хранения и анализа 
+                        информации о входящих и исходящих телефонных звонках. Система позволяет вести полный 
+                        учет всех переговоров с указанием даты, времени, продолжительности звонка и информации 
+                        об абонентах.
+                    </p>
+                    
+                    <p style="color: #333333; line-height: 1.8; margin-bottom: 15px;">
+                        С помощью данной системы вы можете отслеживать <a href="news.html" style="color: #1a6ba3; text-decoration: underline;">статистику звонков</a>, 
+                        анализировать загруженность линий связи, формировать отчеты по различным параметрам и оптимизировать работу с клиентами.
+                    </p>
+                </div>
+
+                <h3 style="color: #184a6b; font-size: 22px; margin-top: 30px;">Основные возможности</h3>
+                <ul style="color: #333333; line-height: 1.8; padding-left: 20px;">
+                    <li>Регистрация входящих и исходящих звонков с полной информацией</li>
+                    <li>Отслеживание длительности разговоров и расчет стоимости</li>
+                    <li>Поиск и фильтрация звонков по дате, абоненту, типу звонка</li>
+                    <li>Просмотр детальной истории телефонных переговоров</li>
+                    <li>Автоматическое сохранение данных о каждом звонке</li>
+                </ul>
+
+                <h3 style="color: #184a6b; font-size: 22px; margin-top: 30px;">Последние звонки</h3>
+                
+                <div style="border: 1px solid #d0e3f0; border-radius: 4px; padding: 15px; margin-bottom: 15px; background-color: #f8fbfd;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="width: 40px; vertical-align: top;">
+                                <div style="background-color: #29a383; color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; font-size: 18px;">☎</div>
+                            </td>
+                            <td style="vertical-align: top;">
+                                <div style="font-weight: bold; color: #0d3854; margin-bottom: 3px;">+7 (495) 123-45-67</div>
+                                <div style="font-size: 13px; color: #888888;">Входящий • 5 минут назад</div>
+                            </td>
+                            <td style="text-align: right; vertical-align: top;">
+                                <div style="color: #184a6b; font-weight: bold;">3м 24с</div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div style="border: 1px solid #d0e3f0; border-radius: 4px; padding: 15px; margin-bottom: 15px; background-color: #f8fbfd;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="width: 40px; vertical-align: top;">
+                                <div style="background-color: #6ba5c8; color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; font-size: 18px;">☎</div>
+                            </td>
+                            <td style="vertical-align: top;">
+                                <div style="font-weight: bold; color: #0d3854; margin-bottom: 3px;">+7 (495) 987-65-43</div>
+                                <div style="font-size: 13px; color: #888888;">Исходящий • 12 минут назад</div>
+                            </td>
+                            <td style="text-align: right; vertical-align: top;">
+                                <div style="color: #184a6b; font-weight: bold;">7м 15с</div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div style="border: 1px solid #d0e3f0; border-radius: 4px; padding: 15px; margin-bottom: 15px; background-color: #f8fbfd;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="width: 40px; vertical-align: top;">
+                                <div style="background-color: #29a383; color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; font-size: 18px;">☎</div>
+                            </td>
+                            <td style="vertical-align: top;">
+                                <div style="font-weight: bold; color: #0d3854; margin-bottom: 3px;">+7 (495) 555-12-34</div>
+                                <div style="font-size: 13px; color: #888888;">Входящий • 25 минут назад</div>
+                            </td>
+                            <td style="text-align: right; vertical-align: top;">
+                                <div style="color: #184a6b; font-weight: bold;">1м 48с</div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="news.html" style="color: #1a6ba3; text-decoration: none; font-weight: bold;">Показать все звонки →</a>
+                </div>
+
+                <!-- Info Panel -->
+                <div style="background-color: #f0f7fb; padding: 20px; margin-top: 30px; border-radius: 4px; border-left: 4px solid #6ba5c8;">
+                    <h3 style="color: #184a6b; margin-top: 0;">Справка по работе с системой</h3>
+                    <p style="color: #333333; line-height: 1.6; margin-bottom: 10px;">
+                        В разделе "Журнал звонков" вы можете просматривать историю всех зарегистрированных 
+                        звонков и искать нужные записи с помощью фильтров.
+                    </p>
+                    <p style="color: #333333; line-height: 1.6; margin: 0;">
+                        Для получения технической поддержки или дополнительной информации обращайтесь в 
+                        раздел "Контакты".
+                    </p>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Footer -->
+    <div style="background-color: #5a94b7; color: white; text-align: center; padding: 20px; margin-top: 30px;">
+        © 2025 Система учета телефонных переговоров. Вариант 11.
+    </div>
+
+    <script>
+        // Скрипт для работы слайдера
+        let currentSlideIndex = 0;
+        let slideInterval;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            
+            if (n >= slides.length) { currentSlideIndex = 0; }
+            if (n < 0) { currentSlideIndex = slides.length - 1; }
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[currentSlideIndex].classList.add('active');
+            dots[currentSlideIndex].classList.add('active');
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex += direction;
+            showSlide(currentSlideIndex);
+            resetInterval();
+        }
+
+        function currentSlide(n) {
+            currentSlideIndex = n;
+            showSlide(currentSlideIndex);
+            resetInterval();
+        }
+
+        function autoSlide() {
+            currentSlideIndex++;
+            showSlide(currentSlideIndex);
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(autoSlide, 5000);
+        }
+
+        // Автоматическая смена слайдов каждые 5 секунд
+        slideInterval = setInterval(autoSlide, 5000);
+    </script>
+</body>
+</html>

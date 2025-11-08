@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Журнал телефонных переговоров</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #b8d4e6;">
+    <!-- Header -->
+    <div style="background: linear-gradient(to bottom, #6ba5c8 0%, #a8cde0 100%); padding: 30px 40px; border-bottom: 3px solid #5a94b7;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="vertical-align: middle;">
+                    <img src="logo/Logo.png" alt="Логотип" style="width: 60px; height: 60px; vertical-align: middle; margin-right: 20px;">
+                    <span style="display: inline-block; vertical-align: middle;">
+                        <h1 style="margin: 0; font-size: 32px; color: #0d3854; font-weight: bold;">Система учета телефонных переговоров</h1>
+                        <p style="margin: 5px 0 0 0; font-size: 14px; color: #0d3854;">Вариант 11. ВИИМ21 Жужнев Н. А.</p>
+                    </span>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Top Navigation -->
+    <div style="background-color: #c8dae6; padding: 12px 40px; border-bottom: 1px solid #9bb8cc;">
+        <a href="index.html" style="color: #0d3854; text-decoration: none; margin-right: 20px;">Главная</a>
+        <span style="color: #0d3854; margin-right: 20px;">|</span>
+        <a href="news.html" style="color: #0d3854; text-decoration: none; margin-right: 20px; font-weight: bold;">Журнал звонков</a>
+        <span style="color: #0d3854; margin-right: 20px;">|</span>
+        <a href="contacts.html" style="color: #0d3854; text-decoration: none;">Контакты</a>
+    </div>
+
+    <!-- Main Container -->
+    <table style="width: 100%; max-width: 1200px; margin: 20px auto; border-collapse: collapse;">
+        <tr>
+            <!-- Sidebar -->
+            <td style="width: 200px; background-color: #e6eff5; padding: 20px; vertical-align: top; border-right: 1px solid #b8d4e6;">
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 10px;">
+                        <a href="index.html" style="color: #0d3854; text-decoration: none; display: block; padding: 8px;">• Главная</a>
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <a href="news.html" style="color: #0d3854; text-decoration: none; font-weight: bold; display: block; padding: 8px; background-color: #ffffff; border-left: 3px solid #29a383;">• Журнал звонков</a>
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <a href="contacts.html" style="color: #0d3854; text-decoration: none; display: block; padding: 8px;">• Контакты</a>
+                    </li>
+                </ul>
+            </td>
+
+            <!-- Main Content -->
+            <td style="background-color: #ffffff; padding: 30px; vertical-align: top;">
+                <h2 style="color: #184a6b; margin-top: 0; font-size: 28px;">Журнал телефонных переговоров</h2>
+                <p style="color: #888888; font-size: 14px; margin-bottom: 25px;">
+                    История всех зарегистрированных звонков
+                </p>
+
+                <!-- Filters -->
+                <div style="background-color: #f0f7fb; padding: 20px; margin-bottom: 25px; border-radius: 4px;">
+                    <h3 style="color: #184a6b; margin-top: 0; font-size: 18px;">Фильтры</h3>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding-right: 15px; width: 33%;">
+                                <label style="display: block; margin-bottom: 5px; color: #333333; font-size: 14px; font-weight: bold;">Номер телефона</label>
+                                <input type="text" id="filterPhone" placeholder="+7 (___) ___-__-__" style="width: 100%; padding: 8px; border: 1px solid #b8d4e6; border-radius: 3px; box-sizing: border-box;">
+                            </td>
+                            <td style="padding-right: 15px; width: 33%;">
+                                <label style="display: block; margin-bottom: 5px; color: #333333; font-size: 14px; font-weight: bold;">Абонент</label>
+                                <input type="text" id="filterSubscriber" placeholder="Имя абонента" style="width: 100%; padding: 8px; border: 1px solid #b8d4e6; border-radius: 3px; box-sizing: border-box;">
+                            </td>
+                            <td style="width: 33%;">
+                                <label style="display: block; margin-bottom: 5px; color: #333333; font-size: 14px; font-weight: bold;">Тип звонка</label>
+                                <select id="filterType" style="width: 100%; padding: 8px; border: 1px solid #b8d4e6; border-radius: 3px; box-sizing: border-box;">
+                                    <option value="all">Все звонки</option>
+                                    <option value="incoming">Входящие</option>
+                                    <option value="outgoing">Исходящие</option>
+                                </select>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Statistics Summary -->
+                <div style="margin-bottom: 25px;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="width: 25%; padding: 15px; background-color: #f0f7fb; border-radius: 4px; margin-right: 10px;">
+                                <div style="font-size: 13px; color: #888888; margin-bottom: 5px;">Всего звонков</div>
+                                <div id="summaryTotal" style="font-size: 24px; font-weight: bold; color: #184a6b;">10</div>
+                            </td>
+                            <td style="width: 10px;"></td>
+                            <td style="width: 25%; padding: 15px; background-color: #f0f7fb; border-radius: 4px;">
+                                <div style="font-size: 13px; color: #888888; margin-bottom: 5px;">Входящих</div>
+                                <div id="summaryIncoming" style="font-size: 24px; font-weight: bold; color: #29a383;">6</div>
+                            </td>
+                            <td style="width: 10px;"></td>
+                            <td style="width: 25%; padding: 15px; background-color: #f0f7fb; border-radius: 4px;">
+                                <div style="font-size: 13px; color: #888888; margin-bottom: 5px;">Исходящих</div>
+                                <div id="summaryOutgoing" style="font-size: 24px; font-weight: bold; color: #6ba5c8;">4</div>
+                            </td>
+                            <td style="width: 10px;"></td>
+                            <td style="width: 25%; padding: 15px; background-color: #f0f7fb; border-radius: 4px;">
+                                <div style="font-size: 13px; color: #888888; margin-bottom: 5px;">Общая стоимость</div>
+                                <div id="summaryCost" style="font-size: 24px; font-weight: bold; color: #184a6b;">294.50 ₽</div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Calls Table -->
+                <div style="overflow-x: auto; border: 1px solid #d0e3f0; border-radius: 4px;">
+                    <table style="width: 100%; border-collapse: collapse; min-width: 800px;">
+                        <thead>
+                            <tr style="background-color: #6ba5c8; color: white;">
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #5a94b7;">Тип</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #5a94b7;">Номер телефона</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #5a94b7;">Абонент</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #5a94b7;">Дата</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #5a94b7;">Время</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #5a94b7;">Длительность</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #5a94b7;">Стоимость</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #5a94b7;">Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody id="callsTableBody">
+                            <tr style="background-color: #f8fbfd; border-bottom: 1px solid #e0e9f0;">
+                                <td style="padding: 12px;"><span style="background-color: #29a383; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px;">Входящий</span></td>
+                                <td style="padding: 12px; font-weight: bold; color: #0d3854;">+7 (495) 123-45-67</td>
+                                <td style="padding: 12px;">Иванов Петр Сергеевич</td>
+                                <td style="padding: 12px;">24.10.2025</td>
+                                <td style="padding: 12px;">14:35:22</td>
+                                <td style="padding: 12px;">5м 43с</td>
+                                <td style="padding: 12px;">15.20 ₽</td>
+                                <td style="padding: 12px;"><span style="color: #29a383;">✓ Завершен</span></td>
+                            </tr>
+                            <tr style="background-color: #ffffff; border-bottom: 1px solid #e0e9f0;">
+                                <td style="padding: 12px;"><span style="background-color: #6ba5c8; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px;">Исходящий</span></td>
+                                <td style="padding: 12px; font-weight: bold; color: #0d3854;">+7 (495) 234-56-78</td>
+                                <td style="padding: 12px;">Сидоров Иван Иванович</td>
+                                <td style="padding: 12px;">24.10.2025</td>
+                                <td style="padding: 12px;">13:22:15</td>
+                                <td style="padding: 12px;">12м 08с</td>
+                                <td style="padding: 12px;">32.50 ₽</td>
+                                <td style="padding: 12px;"><span style="color: #29a383;">✓ Завершен</span></td>
+                            </tr>
+                            <tr style="background-color: #f8fbfd; border-bottom: 1px solid #e0e9f0;">
+                                <td style="padding: 12px;"><span style="background-color: #29a383; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px;">Входящий</span></td>
+                                <td style="padding: 12px; font-weight: bold; color: #0d3854;">+7 (495) 345-67-89</td>
+                                <td style="padding: 12px;">Петрова Анна Михайловна</td>
+                                <td style="padding: 12px;">24.10.2025</td>
+                                <td style="padding: 12px;">11:47:33</td>
+                                <td style="padding: 12px;">3м 15с</td>
+                                <td style="padding: 12px;">8.70 ₽</td>
+                                <td style="padding: 12px;"><span style="color: #29a383;">✓ Завершен</span></td>
+                            </tr>
+                            <tr style="background-color: #ffffff; border-bottom: 1px solid #e0e9f0;">
+                                <td style="padding: 12px;"><span style="background-color: #6ba5c8; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px;">Исходящий</span></td>
+                                <td style="padding: 12px; font-weight: bold; color: #0d3854;">+7 (495) 456-78-90</td>
+                                <td style="padding: 12px;">Николаев Сергей Петрович</td>
+                                <td style="padding: 12px;">24.10.2025</td>
+                                <td style="padding: 12px;">10:15:44</td>
+                                <td style="padding: 12px;">8м 52с</td>
+                                <td style="padding: 12px;">23.80 ₽</td>
+                                <td style="padding: 12px;"><span style="color: #29a383;">✓ Завершен</span></td>
+                            </tr>
+                            <tr style="background-color: #f8fbfd; border-bottom: 1px solid #e0e9f0;">
+                                <td style="padding: 12px;"><span style="background-color: #29a383; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px;">Входящий</span></td>
+                                <td style="padding: 12px; font-weight: bold; color: #0d3854;">+7 (495) 567-89-01</td>
+                                <td style="padding: 12px;">Александрова Елена Викторовна</td>
+                                <td style="padding: 12px;">23.10.2025</td>
+                                <td style="padding: 12px;">16:28:11</td>
+                                <td style="padding: 12px;">15м 29с</td>
+                                <td style="padding: 12px;">41.40 ₽</td>
+                                <td style="padding: 12px;"><span style="color: #29a383;">✓ Завершен</span></td>
+                            </tr>
+                            <tr style="background-color: #ffffff; border-bottom: 1px solid #e0e9f0;">
+                                <td style="padding: 12px;"><span style="background-color: #6ba5c8; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px;">Исходящий</span></td>
+                                <td style="padding: 12px; font-weight: bold; color: #0d3854;">+7 (495) 678-90-12</td>
+                                <td style="padding: 12px;">Михайлов Дмитрий Александрович</td>
+                                <td style="padding: 12px;">23.10.2025</td>
+                                <td style="padding: 12px;">15:10:05</td>
+                                <td style="padding: 12px;">6м 37с</td>
+                                <td style="padding: 12px;">17.70 ₽</td>
+                                <td style="padding: 12px;"><span style="color: #29a383;">✓ Завершен</span></td>
+                            </tr>
+                            <tr style="background-color: #f8fbfd; border-bottom: 1px solid #e0e9f0;">
+                                <td style="padding: 12px;"><span style="background-color: #29a383; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px;">Входящий</span></td>
+                                <td style="padding: 12px; font-weight: bold; color: #0d3854;">+7 (495) 789-01-23</td>
+                                <td style="padding: 12px;">Ковалев Андрей Николаевич</td>
+                                <td style="padding: 12px;">23.10.2025</td>
+                                <td style="padding: 12px;">12:55:18</td>
+                                <td style="padding: 12px;">4м 21с</td>
+                                <td style="padding: 12px;">11.60 ₽</td>
+                                <td style="padding: 12px;"><span style="color: #29a383;">✓ Завершен</span></td>
+                            </tr>
+                            <tr style="background-color: #ffffff; border-bottom: 1px solid #e0e9f0;">
+                                <td style="padding: 12px;"><span style="background-color: #6ba5c8; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px;">Исходящий</span></td>
+                                <td style="padding: 12px; font-weight: bold; color: #0d3854;">+7 (495) 890-12-34</td>
+                                <td style="padding: 12px;">Смирнова Ольга Сергеевна</td>
+                                <td style="padding: 12px;">23.10.2025</td>
+                                <td style="padding: 12px;">11:30:42</td>
+                                <td style="padding: 12px;">9м 14с</td>
+                                <td style="padding: 12px;">24.70 ₽</td>
+                                <td style="padding: 12px;"><span style="color: #29a383;">✓ Завершен</span></td>
+                            </tr>
+                            <tr style="background-color: #f8fbfd; border-bottom: 1px solid #e0e9f0;">
+                                <td style="padding: 12px;"><span style="background-color: #29a383; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px;">Входящий</span></td>
+                                <td style="padding: 12px; font-weight: bold; color: #0d3854;">+7 (495) 901-23-45</td>
+                                <td style="padding: 12px;">Волков Максим Владимирович</td>
+                                <td style="padding: 12px;">22.10.2025</td>
+                                <td style="padding: 12px;">17:45:29</td>
+                                <td style="padding: 12px;">22м 16с</td>
+                                <td style="padding: 12px;">59.60 ₽</td>
+                                <td style="padding: 12px;"><span style="color: #29a383;">✓ Завершен</span></td>
+                            </tr>
+                            <tr style="background-color: #ffffff; border-bottom: 1px solid #e0e9f0;">
+                                <td style="padding: 12px;"><span style="background-color: #29a383; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px;">Входящий</span></td>
+                                <td style="padding: 12px; font-weight: bold; color: #0d3854;">+7 (495) 012-34-56</td>
+                                <td style="padding: 12px;">Федоров Владимир Игоревич</td>
+                                <td style="padding: 12px;">22.10.2025</td>
+                                <td style="padding: 12px;">14:20:37</td>
+                                <td style="padding: 12px;">18м 55с</td>
+                                <td style="padding: 12px;">50.70 ₽</td>
+                                <td style="padding: 12px;"><span style="color: #29a383;">✓ Завершен</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="background-color: #f0f7fb; padding: 15px; margin-top: 25px; border-radius: 4px; border-left: 4px solid #29a383;">
+                    <p style="color: #333333; margin: 0; line-height: 1.6;">
+                        <strong>Примечание:</strong> В таблице отображаются последние 10 записей. Используйте фильтры для поиска конкретных звонков.
+                    </p>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Footer -->
+    <div style="background-color: #5a94b7; color: white; text-align: center; padding: 20px; margin-top: 30px;">
+        © 2025 Система учета телефонных переговоров. Вариант 11.
+    </div>
+
+    <script>
+        // Filter functionality
+        const filterPhone = document.getElementById('filterPhone');
+        const filterSubscriber = document.getElementById('filterSubscriber');
+        const filterType = document.getElementById('filterType');
+
+        function applyFilters() {
+            const rows = document.querySelectorAll('#callsTableBody tr');
+            let totalCalls = 0;
+            let incomingCalls = 0;
+            let outgoingCalls = 0;
+            let totalCost = 0;
+
+            rows.forEach(row => {
+                const phone = row.children[1].textContent.toLowerCase();
+                const subscriber = row.children[2].textContent.toLowerCase();
+                const type = row.children[0].textContent.toLowerCase().includes('входящий') ? 'incoming' : 'outgoing';
+                const cost = parseFloat(row.children[6].textContent.replace(' ₽', ''));
+
+                const phoneMatch = !filterPhone.value || phone.includes(filterPhone.value.toLowerCase());
+                const subscriberMatch = !filterSubscriber.value || subscriber.includes(filterSubscriber.value.toLowerCase());
+                const typeMatch = filterType.value === 'all' || 
+                                  (filterType.value === 'incoming' && type === 'incoming') ||
+                                  (filterType.value === 'outgoing' && type === 'outgoing');
+
+                if (phoneMatch && subscriberMatch && typeMatch) {
+                    row.style.display = '';
+                    totalCalls++;
+                    if (type === 'incoming') incomingCalls++;
+                    else outgoingCalls++;
+                    totalCost += cost;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            document.getElementById('summaryTotal').textContent = totalCalls;
+            document.getElementById('summaryIncoming').textContent = incomingCalls;
+            document.getElementById('summaryOutgoing').textContent = outgoingCalls;
+            document.getElementById('summaryCost').textContent = totalCost.toFixed(2) + ' ₽';
+        }
+
+        filterPhone.addEventListener('input', applyFilters);
+        filterSubscriber.addEventListener('input', applyFilters);
+        filterType.addEventListener('change', applyFilters);
+    </script>
+</body>
+</html>
