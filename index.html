@@ -86,6 +86,17 @@
             gap: 10px;
             z-index: 10;
         }
+        
+        /*Плавное появление css*/
+        .slider-container {
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .slider-container.loaded {
+            opacity: 1;
+        }
+
 
         .dot {
             width: 12px;
@@ -108,7 +119,12 @@
             <tr>
                 <td style="vertical-align: middle;">
                     <!-- Логотип с эффектом увеличения при наведении -->
-                    <img src="logo/Logo.png" alt="Логотип" class="logo-hover" style="width: 60px; height: 60px; vertical-align: middle; margin-right: 20px;">
+                    <img src="logo/Logo.png" 
+                         alt="Логотип" 
+                         class="logo-hover" 
+                         style="width: 60px; height: 60px; cursor: pointer;"
+                         onclick="openModal()">
+
                     <span style="display: inline-block; vertical-align: middle;">
                         <h1 style="margin: 0; font-size: 32px; color: #0d3854; font-weight: bold;">Система учета телефонных переговоров</h1>
                         <p style="margin: 5px 0 0 0; font-size: 14px; color: #0d3854;">Вариант 11. ВИИМ21 Жужнев Н. А.</p>
@@ -334,6 +350,66 @@
 
         // Автоматическая смена слайдов каждые 5 секунд
         slideInterval = setInterval(autoSlide, 5000);
+
+        //скрипт для плавного появления
+        window.addEventListener("load", () => {
+            document.querySelector(".slider-container").classList.add("loaded");
+        });
+
     </script>
+
+        <!-- ВСПЛЫВАЮЩЕЕ ОКНО -->
+    <div id="infoModal" style="
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.5);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    ">
+        <div style="
+            background: white;
+            padding: 25px;
+            width: 450px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 18px;
+            color: #184a6b;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        ">
+            <p style="margin-bottom: 20px;">
+                Этот сайт системы учета телефонных переговоров был создан студентом <br>
+                <b>ВИИМ21 Жужнев Н. А.</b><br>
+                для лабораторной работы №2 по варианту 11.
+            </p>
+            <button onclick="closeModal()" style="
+                padding: 10px 20px;
+                background: #6ba5c8;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 16px;
+            ">Закрыть</button>
+        </div>
+    </div>
+
+    <script>
+    function openModal() {
+        document.getElementById("infoModal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("infoModal").style.display = "none";
+    }
+
+    // Закрытие по клику вне окна
+    document.getElementById("infoModal").addEventListener("click", function(e) {
+        if (e.target === this) closeModal();
+    });
+    </script>
+
 </body>
 </html>
