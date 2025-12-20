@@ -14,7 +14,7 @@
                     <img src="logo/Logo.png" alt="Логотип" style="width: 60px; height: 60px; vertical-align: middle; margin-right: 20px;">
                     <span style="display: inline-block; vertical-align: middle;">
                         <h1 style="margin: 0; font-size: 32px; color: #0d3854; font-weight: bold;">Система учета телефонных переговоров</h1>
-                        <p style="margin: 5px 0 0 0; font-size: 14px; color: #0d3854;">Вариант 11. ВИИМ21 Жужнев Н. А.</p>
+                        <p style="margin: 5px 0 0 0; font-size: 14px; color: #0d3854;">Вариант 11. БИИМ21 Жужнев А. А.</p>
                     </span>
                 </td>
             </tr>
@@ -27,7 +27,9 @@
         <span style="color: #0d3854; margin-right: 20px;">|</span>
         <a href="news.html" style="color: #0d3854; text-decoration: none; margin-right: 20px; font-weight: bold;">Журнал звонков</a>
         <span style="color: #0d3854; margin-right: 20px;">|</span>
-        <a href="contacts.html" style="color: #0d3854; text-decoration: none;">Контакты</a>
+        <a href="contacts.html" style="color: #0d3854; text-decoration: none; margin-right: 20px;">Контакты</a>
+        <span style="color: #0d3854; margin-right: 20px;">|</span>
+        <button id="calcBtn" style="background-color: #29a383; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: bold;">🔢 Калькулятор</button>
     </div>
 
     <!-- Main Container -->
@@ -241,6 +243,45 @@
         © 2025 Система учета телефонных переговоров. Вариант 11.
     </div>
 
+    <!-- Calculator Modal -->
+    <div id="calcModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); z-index: 1000; justify-content: center; align-items: center;">
+        <div style="background-color: #ffffff; border-radius: 12px; padding: 25px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); width: 320px; position: relative;">
+            <button id="closeCalc" style="position: absolute; top: 10px; right: 10px; background: none; border: none; font-size: 24px; color: #888888; cursor: pointer; line-height: 1;">×</button>
+            
+            <h3 style="margin: 0 0 20px 0; color: #184a6b; text-align: center; font-size: 22px;">Калькулятор</h3>
+            
+            <div style="background-color: #f0f7fb; padding: 15px; border-radius: 6px; margin-bottom: 15px; min-height: 60px; display: flex; align-items: center; justify-content: flex-end; border: 2px solid #b8d4e6;">
+                <div id="calcDisplay" style="font-size: 28px; color: #0d3854; font-weight: bold; word-wrap: break-word; text-align: right;">0</div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+                <button class="calc-btn" data-value="7" style="padding: 18px; font-size: 20px; border: 1px solid #d0e3f0; border-radius: 6px; background-color: #ffffff; cursor: pointer; font-weight: bold; color: #0d3854;">7</button>
+                <button class="calc-btn" data-value="8" style="padding: 18px; font-size: 20px; border: 1px solid #d0e3f0; border-radius: 6px; background-color: #ffffff; cursor: pointer; font-weight: bold; color: #0d3854;">8</button>
+                <button class="calc-btn" data-value="9" style="padding: 18px; font-size: 20px; border: 1px solid #d0e3f0; border-radius: 6px; background-color: #ffffff; cursor: pointer; font-weight: bold; color: #0d3854;">9</button>
+                <button class="calc-btn" data-value="/" style="padding: 18px; font-size: 20px; border: 1px solid #d0e3f0; border-radius: 6px; background-color: #6ba5c8; cursor: pointer; font-weight: bold; color: white;">÷</button>
+                
+                <button class="calc-btn" data-value="4" style="padding: 18px; font-size: 20px; border: 1px solid #d0e3f0; border-radius: 6px; background-color: #ffffff; cursor: pointer; font-weight: bold; color: #0d3854;">4</button>
+                <button class="calc-btn" data-value="5" style="padding: 18px; font-size: 20px; border: 1px solid #d0e3f0; border-radius: 6px; background-color: #ffffff; cursor: pointer; font-weight: bold; color: #0d3854;">5</button>
+                <button class="calc-btn" data-value="6" style="padding: 18px; font-size: 20px; border: 1px solid #d0e3f0; border-radius: 6px; background-color: #ffffff; cursor: pointer; font-weight: bold; color: #0d3854;">6</button>
+                <button class="calc-btn" data-value="*" style="padding: 18px; font-size: 20px; border: 1px solid #d0e3f0; border-radius: 6px; background-color: #6ba5c8; cursor: pointer; font-weight: bold; color: white;">×</button>
+                
+                <button class="calc-btn" data-value="1" style="padding: 18px; font-size: 20px; border: 1px solid #d0e3f0; border-radius: 6px; background-color: #ffffff; cursor: pointer; font-weight: bold; color: #0d3854;">1</button>
+                <button class="calc-btn" data-value="2" style="padding: 18px; font-size: 20px; border: 1px solid #d0e3f0; border-radius: 6px; background-color: #ffffff; cursor: pointer; font-weight: bold; color: #0d3854;">2</button>
+                <button class="calc-btn" data-value="3" style="padding: 18px; font-size: 20px; border: 1px solid #d0e3f0; border-radius: 6px; background-color: #ffffff; cursor: pointer; font-weight: bold; color: #0d3854;">3</button>
+                <button class="calc-btn" data-value="-" style="padding: 18px; font-size: 20px; border: 1px solid #d0e3f0; border-radius: 6px; background-color: #6ba5c8; cursor: pointer; font-weight: bold; color: white;">−</button>
+                
+                <button class="calc-btn" data-value="0" style="padding: 18px; font-size: 20px; border: 1px solid #d0e3f0; border-radius: 6px; background-color: #ffffff; cursor: pointer; font-weight: bold; color: #0d3854;">0</button>
+                <button class="calc-btn" data-value="." style="padding: 18px; font-size: 20px; border: 1px solid #d0e3f0; border-radius: 6px; background-color: #ffffff; cursor: pointer; font-weight: bold; color: #0d3854;">.</button>
+                <button class="calc-btn" data-value="=" style="padding: 18px; font-size: 20px; border: 1px solid #d0e3f0; border-radius: 6px; background-color: #29a383; cursor: pointer; font-weight: bold; color: white;">=</button>
+                <button class="calc-btn" data-value="+" style="padding: 18px; font-size: 20px; border: 1px solid #d0e3f0; border-radius: 6px; background-color: #6ba5c8; cursor: pointer; font-weight: bold; color: white;">+</button>
+                
+                <button class="calc-btn" data-value="C" style="padding: 18px; font-size: 18px; border: 1px solid #d0e3f0; border-radius: 6px; background-color: #e74c3c; cursor: pointer; font-weight: bold; color: white; grid-column: span 2;">Очистить</button>
+                <button class="calc-btn" data-value="%" style="padding: 18px; font-size: 20px; border: 1px solid #d0e3f0; border-radius: 6px; background-color: #6ba5c8; cursor: pointer; font-weight: bold; color: white;">%</button>
+                <button class="calc-btn" data-value="⌫" style="padding: 18px; font-size: 20px; border: 1px solid #d0e3f0; border-radius: 6px; background-color: #f39c12; cursor: pointer; font-weight: bold; color: white;">⌫</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // Filter functionality
         const filterPhone = document.getElementById('filterPhone');
@@ -286,6 +327,139 @@
         filterPhone.addEventListener('input', applyFilters);
         filterSubscriber.addEventListener('input', applyFilters);
         filterType.addEventListener('change', applyFilters);
+
+        // Calculator functionality
+        const calcModal = document.getElementById('calcModal');
+        const calcBtn = document.getElementById('calcBtn');
+        const closeCalc = document.getElementById('closeCalc');
+        const calcDisplay = document.getElementById('calcDisplay');
+        const calcButtons = document.querySelectorAll('.calc-btn');
+
+        let currentValue = '0';
+        let previousValue = '';
+        let operation = '';
+        let shouldResetDisplay = false;
+
+        calcBtn.addEventListener('click', () => {
+            calcModal.style.display = 'flex';
+        });
+
+        closeCalc.addEventListener('click', () => {
+            calcModal.style.display = 'none';
+        });
+
+        calcModal.addEventListener('click', (e) => {
+            if (e.target === calcModal) {
+                calcModal.style.display = 'none';
+            }
+        });
+
+        calcButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const value = button.getAttribute('data-value');
+                handleCalculator(value);
+            });
+
+            button.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.transition = 'transform 0.1s';
+            });
+
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        function handleCalculator(value) {
+            if (value === 'C') {
+                currentValue = '0';
+                previousValue = '';
+                operation = '';
+                shouldResetDisplay = false;
+                updateDisplay();
+                return;
+            }
+
+            if (value === '⌫') {
+                if (currentValue.length > 1) {
+                    currentValue = currentValue.slice(0, -1);
+                } else {
+                    currentValue = '0';
+                }
+                updateDisplay();
+                return;
+            }
+
+            if (value === '=') {
+                if (previousValue && operation) {
+                    currentValue = calculate(previousValue, currentValue, operation);
+                    previousValue = '';
+                    operation = '';
+                    shouldResetDisplay = true;
+                }
+                updateDisplay();
+                return;
+            }
+
+            if (['+', '-', '*', '/', '%'].includes(value)) {
+                if (previousValue && operation && !shouldResetDisplay) {
+                    currentValue = calculate(previousValue, currentValue, operation);
+                }
+                previousValue = currentValue;
+                operation = value;
+                shouldResetDisplay = true;
+                updateDisplay();
+                return;
+            }
+
+            if (value === '.') {
+                if (shouldResetDisplay) {
+                    currentValue = '0';
+                    shouldResetDisplay = false;
+                }
+                if (!currentValue.includes('.')) {
+                    currentValue += '.';
+                }
+                updateDisplay();
+                return;
+            }
+
+            if (shouldResetDisplay) {
+                currentValue = value;
+                shouldResetDisplay = false;
+            } else {
+                if (currentValue === '0') {
+                    currentValue = value;
+                } else {
+                    currentValue += value;
+                }
+            }
+            updateDisplay();
+        }
+
+        function calculate(a, b, op) {
+            const num1 = parseFloat(a);
+            const num2 = parseFloat(b);
+
+            switch (op) {
+                case '+':
+                    return (num1 + num2).toString();
+                case '-':
+                    return (num1 - num2).toString();
+                case '*':
+                    return (num1 * num2).toString();
+                case '/':
+                    return num2 !== 0 ? (num1 / num2).toString() : 'Ошибка';
+                case '%':
+                    return (num1 % num2).toString();
+                default:
+                    return b;
+            }
+        }
+
+        function updateDisplay() {
+            calcDisplay.textContent = currentValue;
+        }
     </script>
 </body>
 </html>
